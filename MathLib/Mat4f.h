@@ -146,12 +146,23 @@ namespace MathLib
 
 		static Mat4f Perspective(float fovY, float aspect, float nearZ, float farZ)
 		{
-			float f = 1.0 / std::tan(fovY / 2.0);
+			float f = 1.0f / std::tan(fovY / 2.0f);
 			return Mat4f(
-				Vec4f(f / aspect, 0.0, 0.0, 0.0),
-				Vec4f(0.0, f, 0.0, 0.0),
-				Vec4f(0.0, 0.0, farZ / (nearZ - farZ), (farZ * nearZ) / (nearZ - farZ)),
-				Vec4f(0.0, 0.0, -1.0, 0.0)
+				Vec4f(f / aspect, 0.0f, 0.0f, 0.0f),
+				Vec4f(0.0f, f, 0.0f, 0.0f),
+				Vec4f(0.0f, 0.0f, farZ / (nearZ - farZ), (farZ * nearZ) / (nearZ - farZ)),
+				Vec4f(0.0f, 0.0f, -1.0f, 0.0f)
+			);
+		}
+
+		static Mat4f InversePerspective(float fovY, float aspect, float nearZ, float farZ)
+		{
+			float tanHalfFov = std::tan(fovY / 2.0f);
+			return Mat4f(
+				Vec4f(aspect * tanHalfFov, 0.0f, 0.0f, 0.0f),
+				Vec4f(0.0f, tanHalfFov, 0.0f, 0.0f),
+				Vec4f(0.0f, 0.0f, 0.0f, -1.0f),
+				Vec4f(0.0f, 0.0f, (nearZ - farZ) / (farZ * nearZ), 1.0f / nearZ)
 			);
 		}
 
