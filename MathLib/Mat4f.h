@@ -1,14 +1,10 @@
 #pragma once
 #include "Vec4f.h"
 #include "Vec3f.h"
+#include "Quaternion.h"
 
 namespace MathLib
 {
-	struct Quaternion
-	{
-		float x, y, z, w;
-	};
-
 	struct Mat4f
 	{
 		union
@@ -218,55 +214,55 @@ namespace MathLib
 			float r31 = m[2][0], r32 = m[2][1], r33 = m[2][2];
 
 			float trace = r11 + r22 + r33;
-			Quaternion q;
+			float qx, qy, qz, qw;
 
 			if (trace > 0.0f)
 			{
 				float s = 0.5f / std::sqrt(trace + 1.0f);
-				q.w = 0.25f / s;
-				q.x = (r32 - r23) * s;
-				q.y = (r13 - r31) * s;
-				q.z = (r21 - r12) * s;
+				qw = 0.25f / s;
+				qx = (r32 - r23) * s;
+				qy = (r13 - r31) * s;
+				qz = (r21 - r12) * s;
 			}
 			else if (r11 > r22 && r11 > r33)
 			{
 				float s = 2.0f * std::sqrt(1.0f + r11 - r22 - r33);
-				q.w = (r32 - r23) / s;
-				q.x = 0.25f * s;
-				q.y = (r12 + r21) / s;
-				q.z = (r13 + r31) / s;
+				qw = (r32 - r23) / s;
+				qx = 0.25f * s;
+				qy = (r12 + r21) / s;
+				qz = (r13 + r31) / s;
 			}
 			else if (r22 > r33)
 			{
 				float s = 2.0f * std::sqrt(1.0f + r22 - r11 - r33);
-				q.w = (r13 - r31) / s;
-				q.x = (r12 + r21) / s;
-				q.y = 0.25f * s;
-				q.z = (r23 + r32) / s;
+				qw = (r13 - r31) / s;
+				qx = (r12 + r21) / s;
+				qy = 0.25f * s;
+				qz = (r23 + r32) / s;
 			}
 			else
 			{
 				float s = 2.0f * std::sqrt(1.0f + r33 - r11 - r22);
-				q.w = (r21 - r12) / s;
-				q.x = (r13 + r31) / s;
-				q.y = (r23 + r32) / s;
-				q.z = 0.25f * s;
+				qw = (r21 - r12) / s;
+				qx = (r13 + r31) / s;
+				qy = (r23 + r32) / s;
+				qz = 0.25f * s;
 			}
 
-			return q;
+			return Quaternion(qx, qy, qz, qw);
 		}
 
 		static Mat4f FromQuaternion(const Quaternion& q)
 		{
-			float xx = q.x * q.x;
-			float yy = q.y * q.y;
-			float zz = q.z * q.z;
-			float xy = q.x * q.y;
-			float xz = q.x * q.z;
-			float yz = q.y * q.z;
-			float wx = q.w * q.x;
-			float wy = q.w * q.y;
-			float wz = q.w * q.z;
+			float xx = q.data.x * q.data.x;
+			float yy = q.data.y * q.data.y;
+			float zz = q.data.z * q.data.z;
+			float xy = q.data.x * q.data.y;
+			float xz = q.data.x * q.data.z;
+			float yz = q.data.y * q.data.z;
+			float wx = q.data.w * q.data.x;
+			float wy = q.data.w * q.data.y;
+			float wz = q.data.w * q.data.z;
 			return Mat4f(
 				Vec4f(1.0f - 2.0f * (yy + zz), 2.0f * (xy - wz), 2.0f * (xz + wy), 0.0f),
 				Vec4f(2.0f * (xy + wz), 1.0f - 2.0f * (xx + zz), 2.0f * (yz - wx), 0.0f),

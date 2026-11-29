@@ -65,5 +65,17 @@ namespace nlohmann
 	}
 
 	NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(uint2, u, v);
-	NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(MathLib::Quaternion, x, y, z, w);
+
+	inline void to_json(nlohmann::json& j, const MathLib::Quaternion& q)
+	{
+		j = nlohmann::json{ {"x", q.data.x}, {"y", q.data.y}, {"z", q.data.z}, {"w", q.data.w} };
+	}
+
+	inline void from_json(const nlohmann::json& j, MathLib::Quaternion& q)
+	{
+		j.at("x").get_to(q.data.x);
+		j.at("y").get_to(q.data.y);
+		j.at("z").get_to(q.data.z);
+		j.at("w").get_to(q.data.w);
+	}
 }

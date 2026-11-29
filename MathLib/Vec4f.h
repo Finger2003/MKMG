@@ -81,5 +81,10 @@ namespace MathLib
 		{
 			return _mm_max_ps(min.v, _mm_min_ps(max.v, vec.v));
 		}
+
+		static Vec4f lerp(const Vec4f& a, const Vec4f& b, float t)
+		{
+			return a * (1.0f - t) + b * t;
+		}
 	};
 }
